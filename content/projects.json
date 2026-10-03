@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "pitchpilot",
+    "title": "PitchPilot",
+    "description": "An AI-powered web app that turns rough business ideas into structured, story-driven pitch decks.",
+    "longDescription": [
+      "PitchPilot takes a rough business idea and turns it into a structured, story-driven pitch deck, with customized slide content and visuals.",
+      "It uses OpenAI Agents and AI workflows to work out a logical slide narrative, then generates the content and image prompts for each slide."
+    ],
+    "highlights": [
+      "OpenAI Agents generate the slide narrative, content, and image prompts",
+      "Background AI workflows with Inngest",
+      "PostgreSQL with Prisma, images via ImageKit"
+    ],
+    "image": "",
+    "tags": ["Next.js", "OpenAI Agents SDK", "PostgreSQL", "Prisma", "Inngest", "ImageKit", "Zod", "TypeScript"],
+    "live": "https://ai-pitch-deck-ruddy.vercel.app/",
+    "github": "https://github.com/SarveshN07/AiPitchDeck",
+    "featured": true
+  },
+  {
+    "slug": "ai-study-buddy",
+    "title": "AI Study Buddy",
+    "description": "An AI-powered study assistant that turns learning material into summaries, quizzes, and flashcards.",
+    "longDescription": [
+      "AI Study Buddy is a mobile learning assistant. Give it your learning content and it generates summaries, quizzes, and flashcards so you can review faster.",
+      "Source ingestion APIs collect educational content from PDF uploads, website imports, and YouTube transcripts, and a retrieval-augmented generation (RAG) pipeline works over it."
+    ],
+    "highlights": [
+      "Generates summaries, quizzes, and flashcards from learning content",
+      "Ingests PDFs, websites, and YouTube transcripts",
+      "RAG pipeline built on the OpenAI SDK, in a React Native + Expo app"
+    ],
+    "image": "",
+    "tags": ["React Native", "Expo", "TypeScript", "Supabase", "OpenAI SDK", "RAG"],
+    "live": "",
+    "github": "",
+    "featured": true
+  },
+  {
+    "slug": "spoofhawk",
+    "title": "SpoofHawk",
+    "description": "A Python tool that simulates and detects DNS spoofing attacks, with 90%+ detection accuracy.",
+    "longDescription": [
+      "SpoofHawk simulates DNS spoofing attacks and detects them, built in Python with Scapy and raw sockets.",
+      "In controlled network environments it reached over 90% detection accuracy, with a Tkinter interface and desktop notifications for alerts."
+    ],
+    "highlights": [
+      "90%+ detection accuracy in controlled networks",
+      "Packet crafting and sniffing with Scapy and raw sockets",
+      "Desktop alerts via Win10Toast"
+    ],
+    "image": "",
+    "tags": ["Python", "Scapy", "Raw sockets", "Tkinter", "Networking"],
+    "live": "",
+    "github": "",
+    "featured": true
+  }
+]

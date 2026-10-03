@@ -1,0 +1,122 @@
+[
+  {
+    "category": "Languages",
+    "items": [
+      {
+        "name": "C",
+        "icon": "SiC"
+      },
+      {
+        "name": "C++",
+        "icon": "SiCplusplus"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "SiJavascript"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "SiTypescript"
+      },
+      {
+        "name": "Python",
+        "icon": "SiPython"
+      },
+      {
+        "name": "SQL",
+        "icon": ""
+      }
+    ]
+  },
+  {
+    "category": "Frameworks & Libraries",
+    "items": [
+      {
+        "name": "React",
+        "icon": "SiReact"
+      },
+      {
+        "name": "Next.js",
+        "icon": "SiNextdotjs"
+      },
+      {
+        "name": "React Native",
+        "icon": "SiReact"
+      },
+      {
+        "name": "Expo",
+        "icon": "SiExpo"
+      },
+      {
+        "name": "Express",
+        "icon": "SiExpress"
+      },
+      {
+        "name": "FastAPI",
+        "icon": "SiFastapi"
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "SiTailwindcss"
+      }
+    ]
+  },
+  {
+    "category": "Databases",
+    "items": [
+      {
+        "name": "PostgreSQL",
+        "icon": "SiPostgresql"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "SiMongodb"
+      },
+      {
+        "name": "Supabase",
+        "icon": "SiSupabase"
+      },
+      {
+        "name": "Qdrant",
+        "icon": "SiQdrant"
+      },
+      {
+        "name": "Pinecone",
+        "icon": ""
+      }
+    ]
+  },
+  {
+    "category": "Tools & Platforms",
+    "items": [
+      {
+        "name": "Git",
+        "icon": "SiGit"
+      },
+      {
+        "name": "GitHub",
+        "icon": "SiGithub"
+      },
+      {
+        "name": "GitHub Actions",
+        "icon": "SiGithubactions"
+      },
+      {
+        "name": "Docker",
+        "icon": "SiDocker"
+      },
+      {
+        "name": "Postman",
+        "icon": "SiPostman"
+      },
+      {
+        "name": "AWS",
+        "icon": ""
+      },
+      {
+        "name": "CI/CD",
+        "icon": ""
+      }
+    ]
+  }
+]

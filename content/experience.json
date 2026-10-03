@@ -1,0 +1,43 @@
+[
+  {
+    "company": "Schaeffler",
+    "role": "Software Developer Intern",
+    "start": "Jan 2026",
+    "end": "May 2026",
+    "location": "On-site, Bengaluru",
+    "url": "",
+    "points": [
+      "Delivered an automation and reporting project for Schaeffler.",
+      "Implemented GitHub Actions for workflow automation and SonarQube for continuous code-quality analysis.",
+      "Created automated consolidated evaluation reports using Python.",
+      "Tools: GitHub Actions, Python, Tessy, SonarQube."
+    ]
+  },
+  {
+    "company": "ICONAT 2025",
+    "role": "Publication: VocalMorse",
+    "start": "Sep 2025",
+    "end": "",
+    "location": "4th International Conference on Advancement in Technology",
+    "url": "",
+    "points": ["Presented VocalMorse, a voice-to-Morse-code generation system."]
+  },
+  {
+    "company": "Juniper Networks",
+    "role": "JNCIA-Junos Certified Associate",
+    "start": "Aug 2025",
+    "end": "Aug 2028",
+    "location": "",
+    "url": "https://cp.certmetrics.com/juniper/en/public/verify/credential",
+    "points": ["Certified in Junos OS networking fundamentals."]
+  },
+  {
+    "company": "KLE Technological University",
+    "role": "B.E. Computer Science",
+    "start": "2022",
+    "end": "2026",
+    "location": "CGPA 8.68",
+    "url": "",
+    "points": []
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "Sarvesh Nirmalkar",
+  "role": "Software Developer",
+  "tagline": "I build cross-platform apps, AI-powered tools, and the automation that keeps software shipping.",
+  "location": "Belgaum, India",
+  "email": "nirmalkarsarveshw@gmail.com",
+  "available": true,
+  "siteUrl": "https://example.com",
+  "resume": "",
+  "avatar": "",
+  "bio": [
+    "I'm a Computer Science engineer from KLE Technological University who likes turning ideas into working software.",
+    "Lately I've been building AI-powered tools, like a pitch-deck generator and a study assistant, alongside the occasional network security project."
+  ],
+  "stats": [],
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/SarveshN07",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/sarvesh-n07",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:nirmalkarsarveshw@gmail.com",
+      "icon": "email"
+    }
+  ]
+}

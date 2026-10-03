@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* `dark` variant follows the data-theme attribute set by the inline script in layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Framed, one hot accent: inspired by firecrawl.dev. Dark is the default (works without JS too). */
+:root,
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --card: #161616;
+  --fg: #ededed;
+  --muted: #9a9a9a;
+  --line: #242424;
+  --accent: #fa5d19;
+  --glow: #ff7a3d;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f9f9f9;
+  --card: #ffffff;
+  --fg: #262626;
+  --muted: #707070;
+  --line: #ededed;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --animate-fade-in: fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
+/* Theme switch: ThemeToggle animates the new snapshot's clip-path, so turn off the default crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Skills marquee: transform-only, so it runs on the compositor. Pauses on hover. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Skip layout/paint of off-screen sections until they're near the viewport. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+
+/* The hairline column every section lives in. */
+@utility frame {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1120px;
+  border-inline: 1px solid var(--line);
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 64rem;
+  padding-inline: 1.5rem;
+}
+
+html {
+  background: var(--bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgb(250 93 25 / 0.18);
+}
+
+/* Set by <Cursor/> on precise-pointer devices only. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+.cursor-part {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+html[data-cursor="on"] .cursor-part {
+  opacity: 1;
+}
+
+/* Hero: big faded cells with a dot in each, like firecrawl's header grid. */
+.hero-cells {
+  background-image:
+    radial-gradient(circle at center, color-mix(in srgb, var(--fg) 18%, transparent) 1px, transparent 1.6px),
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 100px 100px;
+  background-position: 50px 50px, -1px 0, 0 -1px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(circle at center, color-mix(in srgb, var(--fg) 14%, transparent) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
