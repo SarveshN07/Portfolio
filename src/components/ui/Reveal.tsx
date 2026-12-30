@@ -1,45 +1,54 @@
-"use client";
+import type { ComponentProps, CSSProperties } from "react";
+import { cn } from "@/lib/utils";
+import { InView } from "./InView";
 
-import { type HTMLMotionProps } from "motion/react";
-import * as m from "motion/react-m";
+type DivProps = ComponentProps<"div">;
 
-// Only opacity + transform: both run on the compositor. (Animating blur() filters is what made scrolling janky.)
-const hidden = { opacity: 0, y: 16 };
-const shown = { opacity: 1, y: 0 };
-
-/** Fades + lifts its content once when scrolled into view. */
-export function Reveal({ delay = 0, ...props }: HTMLMotionProps<"div"> & { delay?: number }) {
+/** Lifts its content in once when scrolled into view. */
+export function Reveal({ delay = 0, className, style, ...props }: DivProps & { delay?: number }) {
   return (
-    <m.div
-      initial={hidden}
-      whileInView={shown}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...props}
-    />
+    <InView className={cn("reveal", className)} style={{ "--delay": `${delay}s`, ...style } as CSSProperties} {...props} />
   );
 }
 
-/** Staggers its direct <RevealItem> children. */
-export function RevealGroup({ stagger = 0.08, ...props }: HTMLMotionProps<"div"> & { stagger?: number }) {
+/** Staggers the <RevealItem>s inside it. */
+export function RevealGroup({ stagger = 0.08, style, ...props }: DivProps & { stagger?: number }) {
+  return <InView style={{ "--stagger": `${stagger}s`, ...style } as CSSProperties} {...props} />;
+}
+
+/** Starting offset can be changed with the CSS variables --y, --turn and --zoom. */
+export function RevealItem({ className, ...props }: DivProps) {
+  return <div className={cn("reveal", className)} {...props} />;
+}
+
+/** Section title: slides in while an accent line sweeps along the bar's lower edge. */
+export function BarReveal({ children }: { children: React.ReactNode }) {
   return (
-    <m.div
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={{ shown: { transition: { staggerChildren: stagger } } }}
-      {...props}
-    />
+    <InView margin={80}>
+      <div className="reveal" style={{ "--x": "-20px", "--y": "0px" } as CSSProperties}>
+        {children}
+      </div>
+      <span aria-hidden="true" className="bar-sweep absolute inset-x-0 -bottom-px h-px origin-left bg-accent" />
+    </InView>
   );
 }
 
-export function RevealItem(props: HTMLMotionProps<"div">) {
+const WORDS_PER_STEP = 5;
+
+/**
+ * Text that fades in a few words at a time. Stepping single words put 100+ layers on screen at
+ * once and dropped frames; the spans stay inline so the text wraps as normal. It starts faint, not
+ * hidden, so text near the top is readable (and counts as painted) before the scripts load.
+ */
+export function Words({ text, className }: { text: string; className?: string }) {
+  const steps = text.match(new RegExp(`\\s*(?:\\S+\\s*){1,${WORDS_PER_STEP}}`, "g")) ?? [];
   return (
-    <m.div
-      variants={{ hidden, shown }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      {...props}
-    />
+    <InView as="span" margin={40} className={className} style={{ "--stagger": "0.07s", "--y": "0px", "--from": 0.2 } as CSSProperties}>
+      {steps.map((step, i) => (
+        <span key={i} className="reveal">
+          {step}
+        </span>
+      ))}
+    </InView>
   );
 }
-

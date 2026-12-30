@@ -1,23 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LightningRenderer } from "./lightning";
 
 const RING = 32;
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, [data-cursor='hover']";
 
 /**
+ * Moves `el` to a point over `duration` ms, picking up smoothly from wherever it is now.
+ * The position is worked out from the easing rather than read back, which would force a style pass.
+ */
+function follower(el: HTMLElement, duration: number) {
+  let from = { x: 0, y: 0 };
+  let to = from;
+  let start = 0;
+  let current: Animation | undefined;
+
+  return (x: number, y: number) => {
+    const time = performance.now();
+    const left = (1 - Math.min(1, (time - start) / duration)) ** 3;
+    from = start ? { x: to.x + (from.x - to.x) * left, y: to.y + (from.y - to.y) * left } : { x, y };
+    to = { x, y };
+    start = time;
+    const next = el.animate(
+      [from, to].map((p) => ({ transform: `translate3d(${p.x}px, ${p.y}px, 0)` })),
+      { duration, easing: "cubic-bezier(0.3333, 1, 0.6667, 1)", fill: "forwards" }, // exactly 1 - (1 - t)^3
+    );
+    current?.cancel();
+    current = next;
+  };
+}
+
+/**
  * Theme-aware cursor: an accent dot that tracks the pointer exactly, and a thin ring in the
- * text colour that eases after it. Grows over links, tightens on press, and calls a lightning
- * strike on click.
+ * text colour that eases after it. Grows over links and tightens on press.
  *
- * Performance (vercel-react-best-practices: rerender-use-ref-transient-values): position lives
- * in plain variables, one rAF loop writes `transform` directly and only runs while the ring is
- * still catching up. No React re-renders while the mouse moves.
+ * Performance: each move hands the browser a short animation to the new spot (see `follower`).
+ * Writing `style.transform` instead made Chrome rebuild the page's layer list on every mouse
+ * frame. The ring also keeps gliding while the main thread is busy. No React re-renders.
  */
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
@@ -37,35 +59,17 @@ export function Cursor() {
     const root = document.documentElement;
     root.classList.add("custom-cursor");
 
-    const renderer = new LightningRenderer(canvasRef.current!);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    let x = -100;
-    let y = -100;
-    let rx = x;
-    let ry = y;
-    let raf = 0;
+    const moveDot = follower(dot, 16); // one frame: tracks the pointer
+    const moveRing = follower(ring, 220);
     let hovering = false;
 
-    const frame = () => {
-      raf = 0;
-      rx += (x - rx) * 0.28;
-      ry += (y - ry) * 0.28;
-      ring.style.transform = `translate3d(${rx - RING / 2}px, ${ry - RING / 2}px, 0)`;
-      if (Math.abs(x - rx) > 0.1 || Math.abs(y - ry) > 0.1) raf = requestAnimationFrame(frame);
-    };
-
     const onMove = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      // The dot is written straight from the event: zero latency.
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      root.dataset.cursor = "on";
-      if (!raf) raf = requestAnimationFrame(frame);
+      moveDot(e.clientX, e.clientY);
+      moveRing(e.clientX - RING / 2, e.clientY - RING / 2);
+      if (root.dataset.cursor !== "on") root.dataset.cursor = "on";
     };
-    const onDown = (e: PointerEvent) => {
+    const onDown = () => {
       ring.dataset.pressed = "";
-      if (e.button === 0) renderer.strike({ x: e.clientX, y: e.clientY }, reducedMotion.matches);
     };
     const onUp = () => delete ring.dataset.pressed;
     const onOver = (e: PointerEvent) => {
@@ -75,25 +79,20 @@ export function Cursor() {
       ring.toggleAttribute("data-hover", next);
     };
     const onLeave = () => (root.dataset.cursor = "off");
-    const onResize = () => renderer.resize();
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     window.addEventListener("pointerover", onOver, { passive: true });
     root.addEventListener("pointerleave", onLeave);
-    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      cancelAnimationFrame(raf);
       root.classList.remove("custom-cursor");
       delete root.dataset.cursor;
-      renderer.destroy();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointerover", onOver);
       root.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("resize", onResize);
     };
   }, [enabled]);
 
@@ -101,8 +100,7 @@ export function Cursor() {
 
   return (
     <>
-      <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-[9998] h-screen w-screen" aria-hidden="true" />
-      {/* Ring: outer div moves (rAF), inner div scales/tints (CSS transitions). */}
+      {/* Ring: outer div moves, inner div scales/tints (CSS transitions). */}
       <div
         ref={ringRef}
         aria-hidden="true"

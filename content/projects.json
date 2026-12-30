@@ -12,7 +12,7 @@
       "Background AI workflows with Inngest",
       "PostgreSQL with Prisma, images via ImageKit"
     ],
-    "image": "",
+    "image": "/projects/pitchpilot.webp",
     "tags": ["Next.js", "OpenAI Agents SDK", "PostgreSQL", "Prisma", "Inngest", "ImageKit", "Zod", "TypeScript"],
     "live": "https://ai-pitch-deck-ruddy.vercel.app/",
     "github": "https://github.com/SarveshN07/AiPitchDeck",

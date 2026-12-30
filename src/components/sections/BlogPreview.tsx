@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import type { Post } from "@/lib/schemas";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { Section, SectionTitle } from "@/components/ui/Section";
+import { Section } from "@/components/ui/Section";
 
 const PLATFORMS: [RegExp, string][] = [
   [/(^|\.)medium\.com$/, "Medium"],
@@ -46,15 +46,14 @@ export function PostList({ posts }: { posts: Post[] }) {
   );
 }
 
-export function BlogPreview({ posts, index, total }: { posts: Post[]; index: number; total: number }) {
+export function BlogPreview({ posts }: { posts: Post[] }) {
   if (!posts.length) return null;
   return (
-    <Section id="blog" label="Writing" index={index} total={total}>
-      <SectionTitle title="Notes from" accent="the workshop" />
+    <Section id="blog" label="Writing">
       <PostList posts={posts.slice(0, 3)} />
       {posts.length > 3 && (
-        <Reveal className="mt-8">
-          <Link href="/blog" className="group inline-flex items-center gap-1 font-medium text-accent">
+        <Reveal className="mt-6">
+          <Link href="/blog" className="group inline-flex items-center gap-1 text-sm font-medium text-fg">
             All posts
             <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>

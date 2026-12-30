@@ -1,16 +1,17 @@
 {
   "name": "Sarvesh Nirmalkar",
   "role": "Software Developer",
-  "tagline": "I build cross-platform apps, AI-powered tools, and the automation that keeps software shipping.",
+  "tagline": "i build backend and ai apps, from the database to the prompt.",
   "location": "Belgaum, India",
+  "timeZone": "Asia/Kolkata",
   "email": "nirmalkarsarveshw@gmail.com",
-  "available": true,
-  "siteUrl": "https://example.com",
-  "resume": "",
-  "avatar": "",
+  "available": false,
+  "siteUrl": "https://sarveshnirmalkar.me",
+  "resume": "/Sarvesh-Nirmalkar-Resume.pdf",
+  "avatar": "/avatar.webp",
   "bio": [
-    "I'm a Computer Science engineer from KLE Technological University who likes turning ideas into working software.",
-    "Lately I've been building AI-powered tools, like a pitch-deck generator and a study assistant, alongside the occasional network security project."
+    "i'm sarvesh, and i build backend and ai apps. i like the parts you don't see: the apis, the databases, and the pipelines that turn a prompt into something useful.",
+    "so far that means pitchpilot, which turns a rough business idea into a full pitch deck, and ai study buddy, which turns pdfs, websites and youtube videos into summaries, quizzes and flashcards."
   ],
   "stats": [],
   "socials": [

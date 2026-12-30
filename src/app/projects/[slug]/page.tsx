@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronLeft } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { FaGithub } from "react-icons/fa6";
 import { getProject, getProjects } from "@/lib/content";
+import { getTagIcons } from "@/components/ui/tag-icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 
@@ -22,37 +23,37 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const project = getProject((await params).slug);
   if (!project) notFound();
+  const tagIcons = getTagIcons([project]);
 
   return (
-    <article className="pt-16">
-      <Section label={project.year ? `Project / ${project.year}` : "Project"}>
-      <div className="mx-auto max-w-3xl">
+    <article>
+      <Section as="p" label={project.year ? `Project / ${project.year}` : "Project"}>
       <Reveal>
-        <Link href="/projects" className="group mb-8 inline-flex items-center gap-1 text-sm text-fg/55 transition-colors hover:text-fg">
+        <Link href="/projects" className="group mb-5 inline-flex items-center gap-1 text-sm text-fg/55 transition-colors hover:text-fg">
           <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" /> All projects
         </Link>
-        <h1 className="text-[clamp(2.2rem,7vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.03em] text-fg">{project.title}</h1>
-        <p className="mt-4 text-lg text-muted">{project.description}</p>
+        <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl text-fg">{project.title}</h1>
+        <p className="mt-3 leading-relaxed text-muted">{project.description}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-[10px] bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-glow">
+            <a href={project.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-fg/85">
               Live site <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}
           {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-[10px] bg-fg/[0.06] px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-fg/[0.1]">
+            <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-fg/25">
               <FaGithub className="size-4" aria-hidden="true" /> Source
             </a>
           )}
         </div>
       </Reveal>
 
-      <Reveal delay={0.1} className="mt-10 overflow-hidden rounded-xl border border-line">
-        <ProjectCover project={project} sizes="(min-width: 768px) 768px, 100vw" className="aspect-[16/9]" />
+      <Reveal delay={0.1} className="mt-8 overflow-hidden rounded-xl border border-line">
+        <ProjectCover project={project} sizes="(min-width: 768px) 656px, 100vw" className="aspect-[16/9]" />
       </Reveal>
 
-      <Reveal delay={0.15} className="mt-10 space-y-4 text-lg leading-relaxed text-muted">
+      <Reveal delay={0.15} className="mt-8 space-y-4 leading-relaxed text-muted">
         {project.longDescription.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
@@ -60,7 +61,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {project.highlights.length > 0 && (
         <Reveal className="mt-10">
-          <h2 className="mb-4 text-xl font-medium text-fg">Highlights</h2>
+          <h2 className="mb-3 text-[17px] font-semibold text-fg">Highlights</h2>
           <ul className="space-y-2">
             {project.highlights.map((h) => (
               <li key={h} className="flex gap-3 text-fg/80">
@@ -73,12 +74,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <Reveal className="mt-10 flex flex-wrap gap-2">
         {project.tags.map((t) => (
-          <span key={t} className="rounded-md bg-fg/[0.05] px-2.5 py-1 font-mono text-xs text-fg/60">
+          <span key={t} className="inline-flex items-center gap-1.5 rounded-md bg-fg/[0.06] px-2.5 py-1 text-xs font-medium text-fg/75">
+            {tagIcons[t]}
             {t}
           </span>
         ))}
       </Reveal>
-      </div>
       </Section>
     </article>
   );

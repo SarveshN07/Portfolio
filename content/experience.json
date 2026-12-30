@@ -1,6 +1,9 @@
 [
   {
+    "type": "work",
     "company": "Schaeffler",
+    "logo": "/logos/schaeffler-mark.svg",
+    "wordmark": "/logos/schaeffler.svg",
     "role": "Software Developer Intern",
     "start": "Jan 2026",
     "end": "May 2026",
@@ -14,6 +17,7 @@
     ]
   },
   {
+    "type": "publication",
     "company": "ICONAT 2025",
     "role": "Publication: VocalMorse",
     "start": "Sep 2025",
@@ -23,15 +27,17 @@
     "points": ["Presented VocalMorse, a voice-to-Morse-code generation system."]
   },
   {
+    "type": "certification",
     "company": "Juniper Networks",
     "role": "JNCIA-Junos Certified Associate",
     "start": "Aug 2025",
     "end": "Aug 2028",
     "location": "",
-    "url": "https://cp.certmetrics.com/juniper/en/public/verify/credential",
+    "url": "https://www.credly.com/badges/cbbe7ef6-d63c-4caf-8e4b-e4f9b9488331",
     "points": ["Certified in Junos OS networking fundamentals."]
   },
   {
+    "type": "education",
     "company": "KLE Technological University",
     "role": "B.E. Computer Science",
     "start": "2022",

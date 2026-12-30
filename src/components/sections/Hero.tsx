@@ -1,94 +1,85 @@
-import Link from "next/link";
-import { Zap } from "lucide-react";
+import Image from "next/image";
+import { FileText, Mail, MapPin } from "lucide-react";
 import type { Profile } from "@/lib/schemas";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { HandNote } from "@/components/ui/HandNote";
+import { LocalTime } from "@/components/ui/LocalTime";
+import { ScrollAway } from "@/components/ui/ScrollMotion";
 import { SocialLinks } from "@/components/ui/SocialIcon";
-import { AsciiStorm } from "./AsciiStorm";
+import { PixelBanner } from "./PixelBanner";
 
-function Sparkle({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute grid size-11 place-items-center rounded-full border border-line bg-bg text-accent ${className}`}
-    >
-      <svg viewBox="0 0 16 16" className="size-4" fill="currentColor">
-        <path d="M8 0c.4 4.2 3.8 7.6 8 8-4.2.4-7.6 3.8-8 8-.4-4.2-3.8-7.6-8-8 4.2-.4 7.6-3.8 8-8Z" />
-      </svg>
-    </span>
-  );
-}
+const button = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors";
 
 export function Hero({ profile }: { profile: Profile }) {
-  const [first, ...rest] = profile.name.split(/\s+/);
+  const initials = profile.name
+    .split(/\s+/)
+    .map((word) => word[0])
+    .slice(0, 2)
+    .join("");
 
   return (
-    <section className="relative isolate overflow-hidden">
-      {/* Header cells, ASCII storm, and the two sparkles on the grid */}
-      <div className="hero-cells absolute inset-x-0 top-0 -z-10 h-[300px]" aria-hidden="true" />
-      <AsciiStorm className="absolute inset-0 -z-10 size-full" />
-      <Sparkle className="left-[calc(9%-22px)] top-[128px] hidden lg:grid" />
-      <Sparkle className="right-[calc(9%-22px)] top-[128px] hidden lg:grid" />
+    <section>
+      <ScrollAway className="h-40 overflow-hidden border-b border-dashed border-line sm:h-52">
+        <PixelBanner className="block size-full" />
+      </ScrollAway>
 
-      <div className="flex min-h-[100svh] flex-col items-center justify-center px-6 pt-28 pb-20 text-center">
-        <FadeIn delay={0.05}>
-          {profile.available ? (
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card py-1 pr-1 pl-3.5 text-[13px] text-fg shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:border-fg/20"
-            >
-              Open to new roles
-              <span className="grid size-5 place-items-center rounded-full bg-fg text-bg">
-                <Zap className="size-3" aria-hidden="true" />
+      <div className="relative px-5 pb-10 sm:px-8">
+        <div className="flex items-end justify-between gap-4">
+          <div className="relative -mt-11 grid size-22 shrink-0 place-items-center overflow-hidden rounded-3xl border-4 border-bg bg-card text-2xl font-semibold tracking-tight text-fg">
+            {profile.avatar ? (
+              <Image src={profile.avatar} alt={profile.name} fill sizes="88px" className="object-cover" priority />
+            ) : (
+              <span aria-hidden="true">{initials}</span>
+            )}
+          </div>
+          {profile.location && (
+            <p className="flex flex-wrap items-center justify-end gap-x-2 pt-3 text-[13px] text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="size-3.5 text-accent" aria-hidden="true" />
+                {profile.location}
               </span>
-            </Link>
-          ) : (
-            <span className="text-[13px] text-muted">{profile.location}</span>
+              {profile.timeZone && <LocalTime timeZone={profile.timeZone} />}
+            </p>
+          )}
+        </div>
+
+        {profile.location && profile.timeZone && (
+          <HandNote arrow="up" className="absolute top-14 right-10 hidden sm:inline-flex">
+            my local time
+          </HandNote>
+        )}
+
+        <FadeIn delay={0.05} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-fg sm:text-4xl">{profile.name}</h1>
+          {profile.available && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-2.5 py-1 text-xs text-muted">
+              <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+              Open to new roles
+            </span>
           )}
         </FadeIn>
 
-        <FadeIn delay={0.15}>
-          <h1 className="mt-7 text-[clamp(2.4rem,6.5vw,3.9rem)] leading-[1.06] font-medium tracking-[-0.03em] text-fg">
-            Hi, I&apos;m {first} {rest.join(" ")}
-            <br />
-            <span className="text-accent">{profile.role}</span>
-          </h1>
+        <FadeIn delay={0.12}>
+          <p className="mt-1 text-muted">{profile.role}</p>
         </FadeIn>
 
-        <FadeIn delay={0.3}>
-          <p className="mx-auto mt-6 max-w-[46ch] text-lg leading-relaxed text-pretty text-fg/70">{profile.tagline}</p>
+        <FadeIn delay={0.2}>
+          <p className="mt-5 max-w-[52ch] leading-relaxed text-pretty text-fg/85">{profile.tagline}</p>
         </FadeIn>
 
-        <FadeIn delay={0.45} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/projects"
-            className="rounded-[10px] bg-accent px-5 py-2.5 text-[15px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_1px_2px_rgba(250,93,25,0.4)] transition-colors hover:bg-glow"
-          >
-            See my work
-          </Link>
-          <a
-            href={`mailto:${profile.email}`}
-            className="rounded-[10px] bg-fg/[0.06] px-5 py-2.5 text-[15px] font-medium text-fg transition-colors hover:bg-fg/[0.1]"
-          >
-            Email me
-          </a>
+        <FadeIn delay={0.28} className="mt-6 flex flex-wrap items-center gap-2.5">
           {profile.resume && (
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-[10px] bg-fg/[0.06] px-5 py-2.5 text-[15px] font-medium text-fg transition-colors hover:bg-fg/[0.1]"
-            >
-              Resume
+            <a href={profile.resume} target="_blank" rel="noreferrer" className={`${button} bg-fg text-bg hover:bg-fg/85`}>
+              <FileText className="size-4" aria-hidden="true" /> Resume
             </a>
           )}
-        </FadeIn>
-
-        <FadeIn delay={0.55} className="mt-6">
-          <SocialLinks socials={profile.socials.filter((s) => s.icon !== "email")} className="flex items-center gap-2" />
-        </FadeIn>
-
-        <FadeIn delay={0.8} className="mt-12 hidden font-mono text-xs text-fg/40 pointer-fine:block">
-          [ click anywhere to strike ]
+          <a
+            href={`mailto:${profile.email}`}
+            className={`${button} ${profile.resume ? "border border-line bg-card text-fg hover:border-fg/25" : "bg-fg text-bg hover:bg-fg/85"}`}
+          >
+            <Mail className={`size-4 ${profile.resume ? "text-accent" : ""}`} aria-hidden="true" /> Email me
+          </a>
+          <SocialLinks socials={profile.socials.filter((s) => s.icon !== "email")} />
         </FadeIn>
       </div>
     </section>

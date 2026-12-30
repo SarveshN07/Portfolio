@@ -17,7 +17,7 @@ const apply = (theme: "light" | "dark") => {
  * circle from the button. Falls back to an instant switch where unsupported or
  * when the visitor prefers reduced motion.
  */
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,10 +45,10 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle dark mode"
-      className="grid size-7 place-items-center rounded-lg text-fg/55 transition-colors hover:bg-fg/[0.06] hover:text-fg"
+      className={className}
     >
-      <Sun className="hidden size-3.5 dark:block" aria-hidden="true" />
-      <Moon className="size-3.5 dark:hidden" aria-hidden="true" />
+      <Sun className="hidden text-amber-400 dark:block" aria-hidden="true" />
+      <Moon className="text-indigo-500 dark:hidden" aria-hidden="true" />
     </button>
   );
 }

@@ -1,121 +1,156 @@
 [
   {
-    "category": "Languages",
-    "items": [
-      {
-        "name": "C",
-        "icon": "SiC"
-      },
-      {
-        "name": "C++",
-        "icon": "SiCplusplus"
-      },
-      {
-        "name": "JavaScript",
-        "icon": "SiJavascript"
-      },
-      {
-        "name": "TypeScript",
-        "icon": "SiTypescript"
-      },
-      {
-        "name": "Python",
-        "icon": "SiPython"
-      },
-      {
-        "name": "SQL",
-        "icon": ""
-      }
-    ]
-  },
-  {
-    "category": "Frameworks & Libraries",
+    "layer": "client",
+    "category": "what people touch",
     "items": [
       {
         "name": "React",
-        "icon": "SiReact"
+        "icon": "SiReact",
+        "color": "#61DAFB"
       },
       {
         "name": "Next.js",
-        "icon": "SiNextdotjs"
+        "icon": "SiNextdotjs",
+        "color": "#0070F3"
       },
       {
         "name": "React Native",
-        "icon": "SiReact"
+        "icon": "SiReact",
+        "color": "#A855F7"
       },
       {
         "name": "Expo",
-        "icon": "SiExpo"
-      },
-      {
-        "name": "Express",
-        "icon": "SiExpress"
-      },
-      {
-        "name": "FastAPI",
-        "icon": "SiFastapi"
+        "icon": "SiExpo",
+        "color": "#4630EB"
       },
       {
         "name": "Tailwind CSS",
-        "icon": "SiTailwindcss"
+        "icon": "SiTailwindcss",
+        "color": "#38BDF8"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "SiJavascript",
+        "color": "#F7DF1E"
       }
     ]
   },
   {
-    "category": "Databases",
+    "layer": "logic",
+    "category": "apis and logic",
     "items": [
       {
-        "name": "PostgreSQL",
-        "icon": "SiPostgresql"
+        "name": "TypeScript",
+        "icon": "SiTypescript",
+        "color": "#3178C6"
       },
       {
-        "name": "MongoDB",
-        "icon": "SiMongodb"
+        "name": "Python",
+        "icon": "SiPython",
+        "color": "#FFD43B"
       },
       {
-        "name": "Supabase",
-        "icon": "SiSupabase"
+        "name": "FastAPI",
+        "icon": "SiFastapi",
+        "color": "#009688"
       },
       {
-        "name": "Qdrant",
-        "icon": "SiQdrant"
+        "name": "Express",
+        "icon": "SiExpress",
+        "color": "#8CC84B"
       },
       {
-        "name": "Pinecone",
-        "icon": ""
-      }
-    ]
-  },
-  {
-    "category": "Tools & Platforms",
-    "items": [
-      {
-        "name": "Git",
-        "icon": "SiGit"
+        "name": "C",
+        "icon": "SiC",
+        "color": "#7C9CC4"
       },
       {
-        "name": "GitHub",
-        "icon": "SiGithub"
-      },
-      {
-        "name": "GitHub Actions",
-        "icon": "SiGithubactions"
-      },
-      {
-        "name": "Docker",
-        "icon": "SiDocker"
+        "name": "C++",
+        "icon": "SiCplusplus",
+        "color": "#00599C"
       },
       {
         "name": "Postman",
-        "icon": "SiPostman"
+        "icon": "SiPostman",
+        "color": "#FF6C37"
+      }
+    ]
+  },
+  {
+    "layer": "data",
+    "category": "data",
+    "items": [
+      {
+        "name": "PostgreSQL",
+        "icon": "SiPostgresql",
+        "color": "#4169E1"
       },
       {
-        "name": "AWS",
-        "icon": ""
+        "name": "MongoDB",
+        "icon": "SiMongodb",
+        "color": "#47A248"
+      },
+      {
+        "name": "Supabase",
+        "icon": "SiSupabase",
+        "color": "#3FCF8E"
+      },
+      {
+        "name": "SQL",
+        "icon": "LuDatabase",
+        "color": "#E38C00"
+      }
+    ]
+  },
+  {
+    "layer": "ai",
+    "category": "vectors for ai",
+    "items": [
+      {
+        "name": "Qdrant",
+        "icon": "SiQdrant",
+        "color": "#DC244C"
+      },
+      {
+        "name": "Pinecone",
+        "icon": "LuTreePine",
+        "color": "#14B8A6"
+      }
+    ]
+  },
+  {
+    "layer": "ship",
+    "category": "how it ships",
+    "items": [
+      {
+        "name": "Git",
+        "icon": "SiGit",
+        "color": "#F05032"
+      },
+      {
+        "name": "GitHub",
+        "icon": "SiGithub",
+        "color": "#8957E5"
+      },
+      {
+        "name": "GitHub Actions",
+        "icon": "SiGithubactions",
+        "color": "#2088FF"
       },
       {
         "name": "CI/CD",
-        "icon": ""
+        "icon": "LuInfinity",
+        "color": "#EC4899"
+      },
+      {
+        "name": "Docker",
+        "icon": "SiDocker",
+        "color": "#2496ED"
+      },
+      {
+        "name": "AWS",
+        "icon": "FaAws",
+        "color": "#FF9900"
       }
     ]
   }

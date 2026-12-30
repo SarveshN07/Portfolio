@@ -4,10 +4,11 @@ import { useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import type { Project } from "@/lib/schemas";
+import type { TagIcons } from "@/components/ui/tag-icons";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "./ProjectCard";
 
-export function ProjectsGrid({ projects }: { projects: Project[] }) {
+export function ProjectsGrid({ projects, tagIcons }: { projects: Project[]; tagIcons: TagIcons }) {
   const [tag, setTag] = useState<string | null>(null);
   const tags = useMemo(() => [...new Set(projects.flatMap((p) => p.tags))].sort(), [projects]);
   const shown = tag ? projects.filter((p) => p.tags.includes(tag)) : projects;
@@ -33,7 +34,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
         ))}
       </div>
 
-      <m.div layout className="grid gap-5 md:grid-cols-2">
+      <m.div layout className="grid gap-4 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => (
             <m.div
@@ -44,7 +45,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3 }}
             >
-              <ProjectCard project={p} />
+              <ProjectCard project={p} tagIcons={tagIcons} />
             </m.div>
           ))}
         </AnimatePresence>

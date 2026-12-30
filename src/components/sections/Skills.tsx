@@ -1,63 +1,65 @@
+import type { CSSProperties } from "react";
 import type { SkillGroup } from "@/lib/schemas";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section, SectionTitle } from "@/components/ui/Section";
-import { TechIcon } from "@/components/ui/TechIcon";
+import { InView } from "@/components/ui/InView";
+import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
+import { SkillIcon } from "@/components/ui/tag-icons";
+import { Wire } from "@/components/ui/Wire";
 
-// Each half of a track must be wider than the row, or a gap shows before it loops.
-const MIN_PER_HALF = 12;
+// One trip of the request through the map, in seconds. Boxes light up as the pulse lands
+// (pulse travel time and total loop length are set in globals.css).
+const AT = { client: 0, toLogic: 0.3, logic: 1.1, toStores: 1.4, stores: 2.2, toShip: 2.5, ship: 3.3 };
 
-function Chips({ items, hidden }: { items: SkillGroup["items"]; hidden?: boolean }) {
+const fadeOnly = { "--y": "0px" } as CSSProperties;
+
+function Layer({ group, at }: { group: SkillGroup; at: number }) {
   return (
-    <div className="flex shrink-0" aria-hidden={hidden || undefined}>
-      {items.map((item, i) => (
-        <span
-          key={`${item.name}-${i}`}
-          className="mr-2 flex shrink-0 items-center gap-2 rounded-lg border border-line bg-bg px-3 py-1.5 text-sm whitespace-nowrap text-fg transition-colors hover:border-accent/40"
-        >
-          <TechIcon name={item.icon} className="size-3.5 text-fg/50" />
-          {item.name}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/** Infinite CSS marquee: two identical halves slide by -50%, so the loop is seamless. */
-function Marquee({ items, reverse }: { items: SkillGroup["items"]; reverse: boolean }) {
-  const half = Array.from({ length: Math.ceil(MIN_PER_HALF / items.length) }, () => items).flat();
-  return (
-    <div className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <div
-        className="marquee-track flex w-max"
-        style={{ animationDuration: `${half.length * 3}s`, animationDirection: reverse ? "reverse" : undefined }}
-      >
-        <Chips items={half} />
-        <Chips items={half} hidden />
-      </div>
-    </div>
-  );
-}
-
-export function Skills({ skills, index, total }: { skills: SkillGroup[]; index: number; total: number }) {
-  return (
-    <Section id="skills" label="Skills" index={index} total={total}>
-      <SectionTitle title="Tools I work with" accent="every day" />
-      <Reveal className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
-        {skills.map((group, i) => (
-          <div key={group.category} className="grid items-center gap-3 py-4 md:grid-cols-[180px_1fr] md:gap-0">
-            {/* Visible list for screen readers; the marquee below is decorative duplication. */}
-            <h3 className="px-5 font-mono text-xs text-fg/40 md:px-6">{group.category}</h3>
-            <ul className="sr-only">
-              {group.items.map((item) => (
-                <li key={item.name}>{item.name}</li>
-              ))}
-            </ul>
-            <div aria-hidden="true">
-              <Marquee items={group.items} reverse={i % 2 === 1} />
-            </div>
-          </div>
+    <RevealItem
+      style={{ "--at": `${at}s` } as CSSProperties}
+      className="map-box rounded-xl border border-dashed border-fg/20 bg-card px-3 pt-2.5 pb-3.5 sm:px-4"
+    >
+      <h3 className="text-[13px] text-muted">{group.category}</h3>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+        {group.items.map(({ name, icon, color }) => (
+          <li key={name} className="group flex items-center gap-2 text-[15px] text-fg">
+            <span className="grid transition-transform duration-200 group-hover:scale-125">
+              <SkillIcon icon={icon} color={color || "var(--accent)"} className="size-4" />
+            </span>
+            {name}
+          </li>
         ))}
-      </Reveal>
+      </ul>
+    </RevealItem>
+  );
+}
+
+/** The stack drawn as the system it builds, with a request travelling from the app down to deployment. */
+export function Skills({ skills }: { skills: SkillGroup[] }) {
+  const layer = (name: SkillGroup["layer"]) => skills.find((group) => group.layer === name)!;
+
+  return (
+    <Section id="skills" label="Skills">
+      {/* The loop only runs while the map is on screen. */}
+      <InView repeat className="map-live">
+        <RevealGroup stagger={0.15}>
+          <Layer group={layer("client")} at={AT.client} />
+          <RevealItem style={fadeOnly}>
+            <Wire shape="straight" delay={AT.toLogic} />
+          </RevealItem>
+          <Layer group={layer("logic")} at={AT.logic} />
+          <RevealItem style={fadeOnly}>
+            <Wire shape="split" delay={AT.toStores} />
+          </RevealItem>
+          <div className="grid grid-cols-2 gap-4">
+            <Layer group={layer("data")} at={AT.stores} />
+            <Layer group={layer("ai")} at={AT.stores} />
+          </div>
+          <RevealItem style={fadeOnly}>
+            <Wire shape="join" delay={AT.toShip} />
+          </RevealItem>
+          <Layer group={layer("ship")} at={AT.ship} />
+        </RevealGroup>
+      </InView>
     </Section>
   );
 }

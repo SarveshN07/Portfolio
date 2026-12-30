@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { getPosts, getProfile } from "@/lib/content";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { Cursor } from "@/components/cursor/Cursor";
-import { Navbar } from "@/components/layout/Navbar";
+import { ScrollProgress } from "@/components/ui/ScrollMotion";
+import { Dock } from "@/components/layout/Dock";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
-// Geist is the closest free match to firecrawl's Suisse; Geist Mono carries the small labels.
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,13 +17,20 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false, // only the blog list uses it
+});
+
+// Only for the small handwritten asides (HandNote).
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
 });
 
 export function generateMetadata(): Metadata {
   const profile = getProfile();
   return {
     metadataBase: new URL(profile.siteUrl),
-    title: { default: `${profile.name} — ${profile.role}`, template: `%s · ${profile.name}` },
+    title: { default: `${profile.name} | ${profile.role}`, template: `%s · ${profile.name}` },
     description: profile.tagline,
     openGraph: { title: profile.name, description: profile.tagline, type: "website" },
     twitter: { card: "summary_large_image" },
@@ -39,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -47,11 +54,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <MotionProvider>
         <SmoothScroll>
-          <Navbar showBlog={getPosts().length > 0} />
           <div className="frame flex flex-1 flex-col">
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <ScrollProgress />
+          <Dock socials={getProfile().socials.filter((s) => s.icon !== "email")} showBlog={getPosts().length > 0} />
         </SmoothScroll>
         </MotionProvider>
         <Cursor />

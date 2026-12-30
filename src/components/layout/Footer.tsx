@@ -1,19 +1,10 @@
 import { getProfile } from "@/lib/content";
-import { SocialLinks } from "@/components/ui/SocialIcon";
-import { Cross } from "@/components/ui/Section";
 
 export function Footer() {
-  const profile = getProfile();
+  // Bottom padding keeps the last line clear of the dock.
   return (
-    <footer className="relative border-t border-line">
-      <Cross className="-left-[6px] -top-[6px]" />
-      <Cross className="-right-[6px] -top-[6px]" />
-      <div className="flex flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row sm:px-10">
-        <p className="font-mono text-xs text-fg/45">
-          © {new Date().getFullYear()} {profile.name}
-        </p>
-        <SocialLinks socials={profile.socials} />
-      </div>
+    <footer className="border-t border-dashed border-line px-5 pt-6 pb-28 text-[13px] text-muted sm:px-8">
+      © {new Date().getFullYear()} {getProfile().name}
     </footer>
   );
 }
